@@ -94,3 +94,90 @@ export interface ProductCreateRequest {
   vaccinationRecord?: string;
   location?: string;
 }
+
+// Community related interfaces
+export interface CommunityPost {
+  id: number;
+  title: string;
+  content: string;
+  imageUrl?: string;
+  createdAt: string;
+  upVotes: number;
+  downVotes: number;
+  author: User;
+  comments: CommunityComment[];
+}
+
+export interface CommunityComment {
+  id: number;
+  content: string;
+  createdAt: string;
+  upVotes: number;
+  downVotes: number;
+  author: User;
+  parentCommentId?: number;
+  replies: CommunityComment[];
+}
+
+export interface CreatePostRequest {
+  title: string;
+  content: string;
+  imageUrl?: string;
+}
+
+// Auction related interfaces
+export interface Auction {
+  id: number;
+  title: string;
+  description: string;
+  startTime: string;
+  endTime: string;
+  startingPrice: number;
+  reservePrice?: number;
+  currentHighestBid: number;
+  status: string;
+  isApproved: boolean;
+  product: Product;
+  seller: User;
+  winningBidder?: User;
+  bids: Bid[];
+}
+
+export interface Bid {
+  id: number;
+  amount: number;
+  createdAt: string;
+  isWinning: boolean;
+  bidder: User;
+}
+
+// Support related interfaces
+export interface SupportTicket {
+  id: number;
+  subject: string;
+  description: string;
+  type: string;
+  priority: string;
+  status: string;
+  createdAt: string;
+  updatedAt?: string;
+  resolvedAt?: string;
+  user: User;
+  assignedTo?: User;
+  messages: SupportMessage[];
+}
+
+export interface SupportMessage {
+  id: number;
+  message: string;
+  createdAt: string;
+  sender: User;
+  isFromStaff: boolean;
+}
+
+export interface CreateSupportTicketRequest {
+  subject: string;
+  description: string;
+  type: string;
+  priority: string;
+}

@@ -62,16 +62,16 @@ const UserProfile: React.FC = () => {
 
   if (!user) {
     return (
-      <Container maxWidth=\"md\">
+      <Container maxWidth="md">
         <Box sx={{ mt: 4, textAlign: 'center' }}>
-          <Typography variant=\"h6\">Please log in to view your profile.</Typography>
+          <Typography variant="h6">Please log in to view your profile.</Typography>
         </Box>
       </Container>
     );
   }
 
   return (
-    <Container maxWidth=\"md\">
+    <Container maxWidth="md">
       <Box sx={{ mt: 4 }}>
         <Card>
           <CardContent sx={{ p: 4 }}>
@@ -80,13 +80,13 @@ const UserProfile: React.FC = () => {
                 <Person sx={{ fontSize: 40 }} />
               </Avatar>
               <Box>
-                <Typography variant=\"h4\">
+                <Typography variant="h4">
                   {user.firstName} {user.lastName}
                 </Typography>
-                <Typography variant=\"body1\" color=\"text.secondary\">
+                <Typography variant="body1" color="text.secondary">
                   {user.role} • {user.isEmailVerified ? 'Verified' : 'Unverified'}
                 </Typography>
-                <Typography variant=\"body2\" color=\"text.secondary\">
+                <Typography variant="body2" color="text.secondary">
                   Member since {new Date(user.createdAt).toLocaleDateString()}
                 </Typography>
               </Box>
@@ -102,7 +102,7 @@ const UserProfile: React.FC = () => {
                 ) : (
                   <Box>
                     <Button
-                      variant=\"contained\"
+                      variant="contained"
                       startIcon={<Save />}
                       onClick={handleSave}
                       sx={{ mr: 1 }}
@@ -110,7 +110,7 @@ const UserProfile: React.FC = () => {
                       Save
                     </Button>
                     <Button
-                      variant=\"outlined\"
+                      variant="outlined"
                       startIcon={<Cancel />}
                       onClick={handleCancel}
                     >
@@ -124,18 +124,18 @@ const UserProfile: React.FC = () => {
             <Divider sx={{ mb: 3 }} />
 
             {success && (
-              <Alert severity=\"success\" sx={{ mb: 2 }}>
+              <Alert severity="success" sx={{ mb: 2 }}>
                 {success}
               </Alert>
             )}
 
             {error && (
-              <Alert severity=\"error\" sx={{ mb: 2 }}>
+              <Alert severity="error" sx={{ mb: 2 }}>
                 {error}
               </Alert>
             )}
 
-            <Typography variant=\"h6\" gutterBottom>
+            <Typography variant="h6" gutterBottom>
               Personal Information
             </Typography>
 
@@ -143,7 +143,7 @@ const UserProfile: React.FC = () => {
               <Grid item xs={12} sm={6}>
                 <TextField
                   fullWidth
-                  label=\"First Name\"
+                  label="First Name"
                   value={formData.firstName}
                   onChange={handleChange('firstName')}
                   disabled={!isEditing}
@@ -153,7 +153,7 @@ const UserProfile: React.FC = () => {
               <Grid item xs={12} sm={6}>
                 <TextField
                   fullWidth
-                  label=\"Last Name\"
+                  label="Last Name"
                   value={formData.lastName}
                   onChange={handleChange('lastName')}
                   disabled={!isEditing}
@@ -163,7 +163,7 @@ const UserProfile: React.FC = () => {
               <Grid item xs={12} sm={6}>
                 <TextField
                   fullWidth
-                  label=\"Email Address\"
+                  label="Email Address"
                   value={formData.email}
                   onChange={handleChange('email')}
                   disabled={!isEditing}
@@ -173,7 +173,7 @@ const UserProfile: React.FC = () => {
               <Grid item xs={12} sm={6}>
                 <TextField
                   fullWidth
-                  label=\"Phone Number\"
+                  label="Phone Number"
                   value={formData.phoneNumber}
                   onChange={handleChange('phoneNumber')}
                   disabled={!isEditing}
@@ -183,7 +183,7 @@ const UserProfile: React.FC = () => {
               <Grid item xs={12}>
                 <TextField
                   fullWidth
-                  label=\"Address\"
+                  label="Address"
                   value={formData.address}
                   onChange={handleChange('address')}
                   disabled={!isEditing}

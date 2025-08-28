@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import {
   Box,
-  Grid,
   Card,
   CardContent,
   Typography,
@@ -175,49 +174,60 @@ const AdminStats: React.FC = () => {
       </Box>
 
       {/* Trend Cards */}
-      <Grid container spacing={3} sx={{ mb: 4 }}>
-        <Grid item xs={12} sm={6} md={3}>
-          <StatCard
-            title="New Users"
-            value={totalUsers}
-            trend={userTrend}
-            icon={<People />}
-            color="#1976d2"
-          />
-        </Grid>
-        <Grid item xs={12} sm={6} md={3}>
-          <StatCard
-            title="New Products"
-            value={totalProducts}
-            trend={productTrend}
-            icon={<Inventory />}
-            color="#388e3c"
-          />
-        </Grid>
-        <Grid item xs={12} sm={6} md={3}>
-          <StatCard
-            title="New Auctions"
-            value={totalAuctions}
-            trend={auctionTrend}
-            icon={<Gavel />}
-            color="#f57c00"
-          />
-        </Grid>
-        <Grid item xs={12} sm={6} md={3}>
-          <StatCard
-            title="Total Bids"
-            value={Math.round(totalRevenue)}
-            trend={revenueTrend}
-            icon={<AttachMoney />}
-            color="#7b1fa2"
-          />
-        </Grid>
-      </Grid>
+      <Box
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: {
+            xs: '1fr',
+            sm: 'repeat(2, 1fr)',
+            md: 'repeat(4, 1fr)',
+          },
+          gap: 3,
+          mb: 4,
+        }}
+      >
+        <StatCard
+          title="New Users"
+          value={totalUsers}
+          trend={userTrend}
+          icon={<People />}
+          color="#1976d2"
+        />
+        <StatCard
+          title="New Products"
+          value={totalProducts}
+          trend={productTrend}
+          icon={<Inventory />}
+          color="#388e3c"
+        />
+        <StatCard
+          title="New Auctions"
+          value={totalAuctions}
+          trend={auctionTrend}
+          icon={<Gavel />}
+          color="#f57c00"
+        />
+        <StatCard
+          title="Total Bids"
+          value={Math.round(totalRevenue)}
+          trend={revenueTrend}
+          icon={<AttachMoney />}
+          color="#7b1fa2"
+        />
+      </Box>
 
       {/* Detailed Tables */}
-      <Grid container spacing={3}>
-        <Grid item xs={12} md={4}>
-          <Paper sx={{ p: 2 }}>
+      <Box
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: {
+            xs: '1fr',
+            md: 'repeat(3, 1fr)',
+          },
+          gap: 3,
+        }}
+      >
+        <Paper sx={{ p: 2 }}>
             <Typography variant="h6" gutterBottom>
               User Registration Trends
             </Typography>
@@ -244,45 +254,41 @@ const AdminStats: React.FC = () => {
               </Table>
             </TableContainer>
           </Paper>
-        </Grid>
 
-        <Grid item xs={12} md={4}>
-          <Paper sx={{ p: 2 }}>
-            <Typography variant="h6" gutterBottom>
-              Product Activity
-            </Typography>
-            <TableContainer>
-              <Table size="small">
-                <TableHead>
-                  <TableRow>
-                    <TableCell>Date</TableCell>
-                    <TableCell>Added</TableCell>
-                    <TableCell>Approved</TableCell>
-                    <TableCell>Rejected</TableCell>
+        <Paper sx={{ p: 2 }}>
+          <Typography variant="h6" gutterBottom>
+            Product Activity
+          </Typography>
+          <TableContainer>
+            <Table size="small">
+              <TableHead>
+                <TableRow>
+                  <TableCell>Date</TableCell>
+                  <TableCell>Added</TableCell>
+                  <TableCell>Approved</TableCell>
+                  <TableCell>Rejected</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {productStats?.slice(-10).map((stat) => (
+                  <TableRow key={stat.date}>
+                    <TableCell>{formatDate(stat.date)}</TableCell>
+                    <TableCell>{stat.productsAdded}</TableCell>
+                    <TableCell>{stat.productsApproved}</TableCell>
+                    <TableCell>{stat.productsRejected}</TableCell>
                   </TableRow>
-                </TableHead>
-                <TableBody>
-                  {productStats?.slice(-10).map((stat) => (
-                    <TableRow key={stat.date}>
-                      <TableCell>{formatDate(stat.date)}</TableCell>
-                      <TableCell>{stat.productsAdded}</TableCell>
-                      <TableCell>{stat.productsApproved}</TableCell>
-                      <TableCell>{stat.productsRejected}</TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </TableContainer>
-          </Paper>
-        </Grid>
+                ))}
+              </TableBody>
+            </Table>
+          </TableContainer>
+        </Paper>
 
-        <Grid item xs={12} md={4}>
-          <Paper sx={{ p: 2 }}>
-            <Typography variant="h6" gutterBottom>
-              Auction Activity
-            </Typography>
-            <TableContainer>
-              <Table size="small">
+        <Paper sx={{ p: 2 }}>
+          <Typography variant="h6" gutterBottom>
+            Auction Activity
+          </Typography>
+          <TableContainer>
+            <Table size="small">
                 <TableHead>
                   <TableRow>
                     <TableCell>Date</TableCell>
@@ -304,8 +310,7 @@ const AdminStats: React.FC = () => {
               </Table>
             </TableContainer>
           </Paper>
-        </Grid>
-      </Grid>
+      </Box>
     </Box>
   );
 };
